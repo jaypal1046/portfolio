@@ -143,6 +143,7 @@ export const projects = [
     name: "ILTakecare",
     category: "Health management",
     period: "ICICI Lombard | Jun 2024 - Mar 2026",
+    image: "/projects/il-takecare.png",
     summary:
       "A comprehensive health management app that gives users easier access to medical services, records, and health journeys.",
     impact:
@@ -153,6 +154,7 @@ export const projects = [
     name: "Axis Neo App",
     category: "Fintech platform",
     period: "Axis Neo | Feb 2024 - Apr 2024",
+    image: "/projects/axis-neo.png",
     summary:
       "A platform connecting transaction-banking products with business users and relationship manager workflows.",
     impact:
@@ -163,6 +165,7 @@ export const projects = [
     name: "ImmunOmate",
     category: "Telehealth suite",
     period: "Healthmate Tech | Aug 2021 - Nov 2023",
+    image: "/projects/immunomate.png",
     summary:
       "A 24/7 digital consultation experience spanning video, chat, and audio across 35+ specialties with multilingual support.",
     impact:
@@ -173,6 +176,7 @@ export const projects = [
     name: "Ripples",
     category: "Internal social platform",
     period: "Idealake | May 2024 - Jun 2024",
+    image: "/projects/ripples.png",
     summary:
       "An internal social network intended to strengthen communication and connection across the workforce.",
     impact:
@@ -183,6 +187,7 @@ export const projects = [
     name: "dead_code_analyzer",
     category: "Developer tooling",
     period: "Side project | May 2025 - Present",
+    image: "/projects/dead-code.png",
     summary:
       "A command-line tool for Dart and Flutter projects that surfaces unused code and cleanup opportunities.",
     impact:
@@ -193,6 +198,7 @@ export const projects = [
     name: "Flutterjs",
     category: "Web experiment",
     period: "Self work | Oct 2025 - Present",
+    image: "/projects/flutterjs.png",
     summary:
       "An exploration into Dart-powered web apps with tiny bundles, SEO support, and direct DOM rendering.",
     impact:

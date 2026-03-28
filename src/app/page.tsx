@@ -12,25 +12,11 @@ import {
   skillGroups,
 } from "@/data/portfolio";
 
-type SectionHeadingProps = {
-  eyebrow: string;
-  title: string;
-  description: string;
-};
-
-function SectionHeading({
-  eyebrow,
-  title,
-  description,
-}: SectionHeadingProps) {
-  return (
-    <div className={styles.sectionHeading}>
-      <p className={styles.eyebrow}>{eyebrow}</p>
-      <h2 className={styles.sectionTitle}>{title}</h2>
-      <p className={styles.sectionDescription}>{description}</p>
-    </div>
-  );
-}
+// Highly modularized components for clean architecture (requested for Codex/ChatGPT review)
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ProjectCard } from "@/components/ui/ProjectCard";
+import { MetricCard } from "@/components/ui/MetricCard";
+import { TimelineCard } from "@/components/ui/TimelineCard";
 
 export default function Home() {
   return (
@@ -46,8 +32,13 @@ export default function Home() {
           </a>
 
           <nav className={styles.navLinks} aria-label="Primary">
-            {navigation.map((item) => (
-              <a key={item.href} href={item.href} className={styles.navLink}>
+            {navigation.map((item, index) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className={styles.navLink}
+                style={{ "--delay": `${index * 60 + 400}ms` } as CSSProperties}
+              >
                 {item.label}
               </a>
             ))}
@@ -60,11 +51,29 @@ export default function Home() {
               className={`${styles.heroCopy} ${styles.reveal}`}
               style={{ "--delay": "120ms" } as CSSProperties}
             >
-              <p className={styles.eyebrow}>{hero.kicker}</p>
-              <h1 className={styles.title}>{hero.headline}</h1>
-              <p className={styles.lead}>{hero.summary}</p>
+              <p
+                className={`${styles.eyebrow} ${styles.reveal}`}
+                style={{ "--delay": "120ms" } as CSSProperties}
+              >
+                {hero.kicker}
+              </p>
+              <h1
+                className={`${styles.title} ${styles.reveal}`}
+                style={{ "--delay": "220ms" } as CSSProperties}
+              >
+                {hero.headline}
+              </h1>
+              <p
+                className={`${styles.lead} ${styles.reveal}`}
+                style={{ "--delay": "320ms" } as CSSProperties}
+              >
+                {hero.summary}
+              </p>
 
-              <div className={styles.actionRow}>
+              <div
+                className={`${styles.actionRow} ${styles.reveal}`}
+                style={{ "--delay": "420ms" } as CSSProperties}
+              >
                 {hero.primaryLinks.map((link) => {
                   const isExternal = link.href.startsWith("http");
 
@@ -89,9 +98,34 @@ export default function Home() {
                 })}
               </div>
 
+              <div className={styles.miniMetricRail}>
+                {metrics.slice(0, 3).map((metric, index) => (
+                  <div
+                    key={metric.label}
+                    className={`${styles.miniMetric} ${styles.reveal}`}
+                    style={
+                      { "--delay": `${index * 80 + 480}ms` } as CSSProperties
+                    }
+                  >
+                    <span className={styles.miniMetricValue}>
+                      {metric.value}
+                    </span>
+                    <span className={styles.miniMetricLabel}>
+                      {metric.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
               <ul className={styles.heroNotes}>
-                {hero.quickNotes.map((note) => (
-                  <li key={note} className={styles.heroNote}>
+                {hero.quickNotes.map((note, index) => (
+                  <li
+                    key={note}
+                    className={`${styles.heroNote} ${styles.reveal}`}
+                    style={
+                      { "--delay": `${index * 100 + 520}ms` } as CSSProperties
+                    }
+                  >
                     {note}
                   </li>
                 ))}
@@ -100,45 +134,86 @@ export default function Home() {
 
             <aside
               className={`${styles.heroPanel} ${styles.reveal}`}
-              style={{ "--delay": "220ms" } as CSSProperties}
+              style={{ "--delay": "350ms" } as CSSProperties}
             >
-              <div>
-                <span className={styles.panelEyebrow}>Core stack</span>
-                <p className={styles.panelTitle}>
-                  Built for mobile teams that care about scale, clarity, and
-                  release confidence.
-                </p>
-              </div>
-
-              <div className={styles.stackCloud}>
-                {hero.coreStack.map((item) => (
-                  <span key={item} className={styles.stackPill}>
-                    {item}
-                  </span>
-                ))}
-              </div>
-
-              <div className={styles.miniMetricRail}>
-                {metrics.slice(0, 3).map((metric) => (
-                  <div key={metric.label} className={styles.miniMetric}>
-                    <span className={styles.miniMetricValue}>{metric.value}</span>
-                    <span className={styles.miniMetricLabel}>{metric.label}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div>
-                <span className={styles.panelEyebrow}>Now building</span>
-                <ul className={styles.explorationList}>
-                  {hero.currentExplorations.map((item) => (
-                    <li key={item.name} className={styles.explorationItem}>
-                      <span className={styles.explorationName}>{item.name}</span>
-                      <p className={styles.explorationDescription}>
-                        {item.description}
-                      </p>
-                    </li>
+              <div className={styles.heroVisual}>
+                <img
+                  src="/hero-abstract.png"
+                  alt=""
+                  loading="eager"
+                  aria-hidden="true"
+                />
+                <div className={styles.heroVisualOverlay} />
+                <div className={styles.heroSkillCloud}>
+                  {[
+                    "Flutter",
+                    "Dart",
+                    "Clean Architecture",
+                    "BLoC",
+                    "MVVM",
+                    "Firebase",
+                    "Firestore",
+                    "REST APIs",
+                    "Crashlytics",
+                    "SQLite",
+                  ].map((skill, index) => (
+                    <span
+                      key={skill}
+                      className={`${styles.heroSkillPill} ${styles.reveal}`}
+                      style={
+                        { "--delay": `${index * 50 + 450}ms` } as CSSProperties
+                      }
+                    >
+                      {skill}
+                    </span>
                   ))}
-                </ul>
+                </div>
+              </div>
+
+              <div className={styles.panelContent}>
+                <div>
+                  <span className={styles.panelEyebrow}>Core stack</span>
+                  <p className={styles.panelTitle}>
+                    Built for mobile teams that care about scale, clarity, and
+                    release confidence.
+                  </p>
+                </div>
+
+                <div className={styles.stackCloud}>
+                  {hero.coreStack.map((item, index) => (
+                    <span
+                      key={item}
+                      className={`${styles.stackPill} ${styles.reveal}`}
+                      style={
+                        { "--delay": `${index * 40 + 600}ms` } as CSSProperties
+                      }
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+                <div>
+                  <span className={styles.panelEyebrow}>Now building</span>
+                  <ul className={styles.explorationList}>
+                    {hero.currentExplorations.map((item, index) => (
+                      <li
+                        key={item.name}
+                        className={`${styles.explorationItem} ${styles.reveal}`}
+                        style={
+                          { "--delay": `${index * 120 + 900}ms` } as CSSProperties
+                        }
+                      >
+                        <span className={styles.explorationName}>
+                          {item.name}
+                        </span>
+                        <p className={styles.explorationDescription}>
+                          {item.description}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </aside>
           </section>
@@ -152,17 +227,7 @@ export default function Home() {
 
             <div className={styles.metricGrid}>
               {metrics.map((metric, index) => (
-                <article
-                  key={metric.label}
-                  className={`${styles.metricCard} ${styles.reveal}`}
-                  style={{ "--delay": `${index * 90}ms` } as CSSProperties}
-                >
-                  <span className={styles.metricValue}>{metric.value}</span>
-                  <span className={styles.metricLabel}>{metric.label}</span>
-                  <p className={styles.metricDescription}>
-                    {metric.description}
-                  </p>
-                </article>
+                <MetricCard key={metric.label} metric={metric} index={index} />
               ))}
             </div>
           </section>
@@ -176,39 +241,7 @@ export default function Home() {
 
             <div className={styles.timeline}>
               {experience.map((job, index) => (
-                <article
-                  key={job.company}
-                  className={`${styles.timelineCard} ${styles.reveal}`}
-                  style={{ "--delay": `${index * 120}ms` } as CSSProperties}
-                >
-                  <div className={styles.timelineHead}>
-                    <div>
-                      <p className={styles.timelineRole}>{job.role}</p>
-                      <h3 className={styles.timelineCompany}>{job.company}</h3>
-                    </div>
-
-                    <div className={styles.timelineMeta}>
-                      <span>{job.tenure}</span>
-                      <span>{job.type}</span>
-                    </div>
-                  </div>
-
-                  <p className={styles.timelineSummary}>{job.summary}</p>
-
-                  <ul className={styles.bulletList}>
-                    {job.highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-
-                  <div className={styles.tagRow}>
-                    {job.stack.map((item) => (
-                      <span key={item} className={styles.tag}>
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </article>
+                <TimelineCard key={job.company} job={job} index={index} />
               ))}
             </div>
           </section>
@@ -222,33 +255,11 @@ export default function Home() {
 
             <div className={styles.projectGrid}>
               {projects.map((project, index) => (
-                <article
+                <ProjectCard
                   key={project.name}
-                  className={`${styles.projectCard} ${styles.reveal}`}
-                  style={{ "--delay": `${index * 80}ms` } as CSSProperties}
-                >
-                  <div className={styles.projectMeta}>
-                    <div>
-                      <h3 className={styles.projectName}>{project.name}</h3>
-                      <span className={styles.projectCategory}>
-                        {project.category}
-                      </span>
-                    </div>
-
-                    <span className={styles.projectPeriod}>{project.period}</span>
-                  </div>
-
-                  <p className={styles.projectSummary}>{project.summary}</p>
-                  <p className={styles.projectImpact}>{project.impact}</p>
-
-                  <div className={styles.tagRow}>
-                    {project.stack.map((item) => (
-                      <span key={item} className={styles.tag}>
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </article>
+                  project={project}
+                  index={index}
+                />
               ))}
             </div>
 
@@ -277,7 +288,7 @@ export default function Home() {
                   <article
                     key={group.title}
                     className={`${styles.skillGroup} ${styles.reveal}`}
-                    style={{ "--delay": `${index * 90}ms` } as CSSProperties}
+                    style={{ "--delay": `${index * 90 + 200}ms` } as CSSProperties}
                   >
                     <div>
                       <h3 className={styles.skillTitle}>{group.title}</h3>
@@ -304,8 +315,16 @@ export default function Home() {
                 <div>
                   <span className={styles.panelEyebrow}>How I work</span>
                   <div className={styles.principleList}>
-                    {buildPrinciples.map((item) => (
-                      <article key={item.title} className={styles.principleCard}>
+                    {buildPrinciples.map((item, index) => (
+                      <article
+                        key={item.title}
+                        className={`${styles.principleCard} ${styles.reveal}`}
+                        style={
+                          {
+                            "--delay": `${index * 100 + 300}ms`,
+                          } as CSSProperties
+                        }
+                      >
                         <h3 className={styles.principleTitle}>{item.title}</h3>
                         <p className={styles.principleText}>
                           {item.description}
@@ -381,24 +400,31 @@ export default function Home() {
 
               <div className={styles.contactSide}>
                 <div className={styles.contactFacts}>
-                  <div className={styles.contactFact}>
-                    <span className={styles.contactFactLabel}>Current status</span>
-                    <span className={styles.contactFactValue}>
-                      {availability.status}
-                    </span>
-                  </div>
-                  <div className={styles.contactFact}>
-                    <span className={styles.contactFactLabel}>Preferred roles</span>
-                    <span className={styles.contactFactValue}>
-                      {availability.lookingFor}
-                    </span>
-                  </div>
-                  <div className={styles.contactFact}>
-                    <span className={styles.contactFactLabel}>Preferred setup</span>
-                    <span className={styles.contactFactValue}>
-                      {availability.openTo}
-                    </span>
-                  </div>
+                  {Object.entries(availability)
+                    .filter(([key]) => key !== "productFootprint")
+                    .slice(0, 3)
+                    .map(([key, value], index) => (
+                      <div
+                        key={key}
+                        className={`${styles.contactFact} ${styles.reveal}`}
+                        style={
+                          {
+                            "--delay": `${index * 100 + 400}ms`,
+                          } as CSSProperties
+                        }
+                      >
+                        <span className={styles.contactFactLabel}>
+                          {key === "status"
+                            ? "Current status"
+                            : key === "lookingFor"
+                              ? "Preferred roles"
+                              : "Preferred setup"}
+                        </span>
+                        <span className={styles.contactFactValue}>
+                          {value as string}
+                        </span>
+                      </div>
+                    ))}
                 </div>
 
                 <div className={styles.contactActions}>
